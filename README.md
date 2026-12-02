@@ -12,8 +12,9 @@ A hands-on lab where I build and harden a Microsoft Azure / Entra ID tenant from
 | Admin separation | Dedicated cloud-only Global Admin instead of a personal account | Done |
 | Identity | MFA enforced for the admin account (Microsoft Authenticator) | Done |
 | Licensing | Entra ID P2 trial, usage location set for licensed users | Done |
-| Conditional Access | Require MFA for admin roles, block legacy authentication | Next |
-| Privileged access | PIM: just-in-time activation for admin roles | Planned |
+| Conditional Access | CA001: require MFA for 14 admin roles. CA002: block legacy authentication for all users | Done |
+| Emergency access | Break-glass account excluded from all Conditional Access policies | Done |
+| Privileged access | PIM: just-in-time activation for admin roles | Next |
 | Posture | Defender for Cloud, Secure Score before/after | Planned |
 | Automation | Python scanner for common Azure misconfigurations | Planned |
 
@@ -23,6 +24,8 @@ A hands-on lab where I build and harden a Microsoft Azure / Entra ID tenant from
 - Licenses cannot be assigned until each user has a usage location.
 - Admin accounts should have MFA from the first sign-in.
 - Set a budget alert before deploying anything.
+- Security defaults and Conditional Access cannot run together. Build the policies first, then switch security defaults off and the policies on straight away, to keep the unprotected window short.
+- Always exclude a break-glass account from Conditional Access so a bad policy cannot lock every admin out.
 
 ## Write-ups
 
